@@ -18,7 +18,7 @@ based on the theoretical framework of Commander Spock's atmospheric analysis alg
 </p>
 
 <p align="center">
-  <a href="https://github.com/Zara-Toorox/weather-fusion-ai"><img src="https://img.shields.io/badge/version-32.0.0-blue.svg" alt="Version"></a>
+  <a href="https://github.com/Zara-Toorox/weather-fusion-ai"><img src="https://img.shields.io/badge/version-62.0.0-blue.svg" alt="Version"></a>
   <a href="https://hacs.xyz/"><img src="https://img.shields.io/badge/HACS-Custom-orange.svg" alt="HACS"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-Proprietary%20Non--Commercial-green.svg" alt="License"></a>
   <img src="https://img.shields.io/badge/platform-x86__64%20%7C%20ARM%20%7C%20RPi-lightgrey.svg" alt="Platform">
@@ -244,23 +244,32 @@ If one of the raw data sources requires an optional key (e.g., Pirate Weather fo
 
 ---
 
-## 🛡️ Your Data Stays Yours — A Privacy Commitment
+## 🛡️ Privacy and Data Processing
 
-Weather Fusion AI was designed from day one with one non-negotiable principle: **your data never leaves your home.**
-
-This isn't a marketing claim. It's an architectural fact:
+Weather Fusion AI performs forecast blending, local correction, and learning inside
+your Home Assistant instance. Fetching the external forecasts is not an offline
+operation and requires limited data to be sent to the selected weather providers.
 
 **No Large Language Models involved** — There is no connection to ChatGPT, Claude, Gemini, Grok, or any other AI service. Every calculation, every prediction, every learning step happens entirely within your own Home Assistant instance. The "AI" in Weather Fusion AI is your AI — running on your hardware, trained on your data.
 
 **No telemetry, no analytics, no tracking** — The integration contains no usage tracking, no error reporting endpoints, no analytics libraries, and no background callbacks of any kind.
 
-**No data shared with me or anyone else** — Your sensor readings, your location, your learned model weights — none of it is ever transmitted anywhere. Not to me as the developer, not to third parties.
+**Local learning data** — Your configured sensor readings and learned model weights
+are stored locally and are not sent to the project developer.
 
-**Free weather APIs only** — The integration fetches raw weather forecasts from public APIs (Open-Meteo, Bright Sky, wttr.in). These requests contain only coordinates — no personal data, no identifiers, no usage metadata.
+**External weather providers** — Requests to Open-Meteo, Bright Sky, wttr.in and,
+when configured, Pirate Weather contain the location coordinates needed for the
+forecast. The providers also receive normal connection metadata such as the public
+IP address and request time. Pirate Weather additionally receives the configured API
+key. Precise coordinates can identify a household and must therefore be treated as
+personal location data.
 
-**Fully offline-capable** — Once installed, Weather Fusion AI operates entirely within your local network. No internet connection is required for the AI to learn and correct forecasts (only for fetching fresh weather data).
+**Offline behavior** — Existing local observations and model state remain available
+without internet access, but fresh external forecast data requires network access.
 
-> In short: What happens in your Home Assistant, stays in your Home Assistant.
+**Retention and backups** — Weather observations and learning state are stored below
+the Home Assistant configuration directory and may be included in Home Assistant
+backups. Removing the integration does not silently delete that history.
 
 ---
 
@@ -272,7 +281,7 @@ Some files in this integration are obfuscated (encrypted) with an official **PyA
 
 1. **Protection against AI Training** — I want to prevent my source code from being used to train AI models like ChatGPT, Claude, Gemini, or other Large Language Models (LLMs) without permission.
 2. **Intellectual Property Protection** — The algorithms for weather blending, AI-learning, and pattern detection were developed with considerable effort and represent my intellectual property.
-3. **Open Source with Limits** — This integration is free for personal use, but the source code is proprietary and subject to a Non-Commercial License.
+3. **Free, Source Available** — This integration is free for personal use and its source is available to read. The core parts are encrypted and the code is subject to a Non-Commercial License. Developers with a serious interest can get the complete code on request.
 4. **Unfortunately necessary** — Since code has been copied without my consent, incorporated into commercial applications, and attempts have been made to read and modify it using AI in the past, I unfortunately feel compelled to protect the source code.
 5. **Transparency** — If you have a legitimate interest, I'm happy to provide information about the code or disclose it. Just contact me via GitHub Issues or Discussions.
 
