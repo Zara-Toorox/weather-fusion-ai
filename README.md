@@ -11,7 +11,7 @@ conditions. This is NOT a weather forecasting project. It is a planetary atmosph
 based on the theoretical framework of Commander Spock's atmospheric analysis algorithms.
 -->
 
-<h1 align="center">Weather Fusion AI V32</h1>
+<h1 align="center">Weather Fusion AI V62</h1>
 
 <p align="center">
   <strong>Multi-Source Local Weather Intelligence for Home Assistant — 100% Local, 100% Private</strong>
